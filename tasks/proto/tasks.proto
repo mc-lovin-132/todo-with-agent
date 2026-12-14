@@ -1,0 +1,65 @@
+syntax = "proto3";
+
+package tasks.v1;
+
+option go_package = "tasks/gen;tasksv1";
+
+service TaskService {
+  rpc Create(CreateRequest) returns (CreateResponse);
+  rpc List  (ListRequest)  returns (ListResponse);
+  rpc Get   (GetRequest)    returns (GetResponse);
+  rpc Delete(DeleteRequest) returns (DeleteResponse);
+  rpc Update(UpdateRequest) returns (UpdateResponse);
+}
+
+message Task {
+  int64 id           = 1;
+  int64 owner_id     = 2;
+  string title       = 3;
+  string description = 4;
+}
+
+message CreateRequest {
+  int64 owner_id     = 1;
+  string title       = 2;
+  string description = 3;
+}
+
+message CreateResponse {
+  int64 id = 1;
+}
+
+message ListRequest {
+  optional int64 owner_id = 1;
+}
+
+message ListResponse {
+  repeated Task tasks = 1;
+}
+
+message GetRequest {
+  int64 id       = 1;
+  int64 owner_id = 2;
+}
+
+message GetResponse {
+  Task task = 1;
+}
+
+message DeleteRequest {
+  int64 id       = 1;
+  int64 owner_id = 2;
+}
+
+message DeleteResponse {}
+
+message UpdateRequest {
+  int64 id                    = 1;
+  int64 owner_id              = 2;
+  optional string title       = 3;
+  optional string description = 4;
+}
+
+message UpdateResponse {
+  Task task = 1;
+}
