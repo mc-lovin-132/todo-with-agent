@@ -535,7 +535,7 @@ func (x *UpdateRequest) GetDescription() string {
 
 type UpdateResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Task          *Task                  `protobuf:"bytes,1,opt,name=task,proto3" json:"task,omitempty"`
+	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -570,11 +570,11 @@ func (*UpdateResponse) Descriptor() ([]byte, []int) {
 	return file_tasks_proto_rawDescGZIP(), []int{10}
 }
 
-func (x *UpdateResponse) GetTask() *Task {
+func (x *UpdateResponse) GetId() int64 {
 	if x != nil {
-		return x.Task
+		return x.Id
 	}
-	return nil
+	return 0
 }
 
 var File_tasks_proto protoreflect.FileDescriptor
@@ -614,9 +614,9 @@ const file_tasks_proto_rawDesc = "" +
 	"\x05title\x18\x03 \x01(\tH\x00R\x05title\x88\x01\x01\x12%\n" +
 	"\vdescription\x18\x04 \x01(\tH\x01R\vdescription\x88\x01\x01B\b\n" +
 	"\x06_titleB\x0e\n" +
-	"\f_description\"4\n" +
-	"\x0eUpdateResponse\x12\"\n" +
-	"\x04task\x18\x01 \x01(\v2\x0e.tasks.v1.TaskR\x04task2\xaf\x02\n" +
+	"\f_description\" \n" +
+	"\x0eUpdateResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x03R\x02id2\xaf\x02\n" +
 	"\vTaskService\x12;\n" +
 	"\x06Create\x12\x17.tasks.v1.CreateRequest\x1a\x18.tasks.v1.CreateResponse\x125\n" +
 	"\x04List\x12\x15.tasks.v1.ListRequest\x1a\x16.tasks.v1.ListResponse\x122\n" +
@@ -653,22 +653,21 @@ var file_tasks_proto_goTypes = []any{
 var file_tasks_proto_depIdxs = []int32{
 	0,  // 0: tasks.v1.ListResponse.tasks:type_name -> tasks.v1.Task
 	0,  // 1: tasks.v1.GetResponse.task:type_name -> tasks.v1.Task
-	0,  // 2: tasks.v1.UpdateResponse.task:type_name -> tasks.v1.Task
-	1,  // 3: tasks.v1.TaskService.Create:input_type -> tasks.v1.CreateRequest
-	3,  // 4: tasks.v1.TaskService.List:input_type -> tasks.v1.ListRequest
-	5,  // 5: tasks.v1.TaskService.Get:input_type -> tasks.v1.GetRequest
-	7,  // 6: tasks.v1.TaskService.Delete:input_type -> tasks.v1.DeleteRequest
-	9,  // 7: tasks.v1.TaskService.Update:input_type -> tasks.v1.UpdateRequest
-	2,  // 8: tasks.v1.TaskService.Create:output_type -> tasks.v1.CreateResponse
-	4,  // 9: tasks.v1.TaskService.List:output_type -> tasks.v1.ListResponse
-	6,  // 10: tasks.v1.TaskService.Get:output_type -> tasks.v1.GetResponse
-	8,  // 11: tasks.v1.TaskService.Delete:output_type -> tasks.v1.DeleteResponse
-	10, // 12: tasks.v1.TaskService.Update:output_type -> tasks.v1.UpdateResponse
-	8,  // [8:13] is the sub-list for method output_type
-	3,  // [3:8] is the sub-list for method input_type
-	3,  // [3:3] is the sub-list for extension type_name
-	3,  // [3:3] is the sub-list for extension extendee
-	0,  // [0:3] is the sub-list for field type_name
+	1,  // 2: tasks.v1.TaskService.Create:input_type -> tasks.v1.CreateRequest
+	3,  // 3: tasks.v1.TaskService.List:input_type -> tasks.v1.ListRequest
+	5,  // 4: tasks.v1.TaskService.Get:input_type -> tasks.v1.GetRequest
+	7,  // 5: tasks.v1.TaskService.Delete:input_type -> tasks.v1.DeleteRequest
+	9,  // 6: tasks.v1.TaskService.Update:input_type -> tasks.v1.UpdateRequest
+	2,  // 7: tasks.v1.TaskService.Create:output_type -> tasks.v1.CreateResponse
+	4,  // 8: tasks.v1.TaskService.List:output_type -> tasks.v1.ListResponse
+	6,  // 9: tasks.v1.TaskService.Get:output_type -> tasks.v1.GetResponse
+	8,  // 10: tasks.v1.TaskService.Delete:output_type -> tasks.v1.DeleteResponse
+	10, // 11: tasks.v1.TaskService.Update:output_type -> tasks.v1.UpdateResponse
+	7,  // [7:12] is the sub-list for method output_type
+	2,  // [2:7] is the sub-list for method input_type
+	2,  // [2:2] is the sub-list for extension type_name
+	2,  // [2:2] is the sub-list for extension extendee
+	0,  // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_tasks_proto_init() }

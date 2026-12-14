@@ -16,4 +16,5 @@ var (
 	ErrEmptyTitle         = errors.New("title is empty")
 	ErrTitleTooLong       = errors.New("title is too long")
 	ErrDescriptionTooLong = errors.New("description is too long")
+	ErrInternal           = errors.New("internal error")
 )

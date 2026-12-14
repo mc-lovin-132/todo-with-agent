@@ -61,5 +61,5 @@ message UpdateRequest {
 }
 
 message UpdateResponse {
-  Task task = 1;
+  int64 id = 1;
 }
